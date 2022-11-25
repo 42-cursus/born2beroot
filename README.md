@@ -23,13 +23,13 @@ SELinux is using MAC (Mandatory access control) like AppArmor while traditionall
 - AppArmor is trying to recreate DAC controls with MAC-level enforcement, AppArmor's set of operations is also considerably smaller than those available under most SELinux implementations.
 
 ## APT vs APTitude
-https://www.tecmint.com/difference-between-apt-and-aptitude/
+
 ### APT
 **Apt** or **Advanced Packaging Tool** is a free and open source software which gracefully handles software installation and removal.
 **Apt** is whole command line with no GUI
 ### APTitude
 **Aptitude** is front-end to advanced packaging tool which adds a user interface to the functionality, thus allowing a user to interactively search for a package and install or remove it.
-### Differences
+### [Differences](https://www.tecmint.com/difference-between-apt-and-aptitude/)
 
 #### **Aptitude** is vaster in functionality than **apt-get** and integrates functionalities of apt-get and its other variants including **apt-mark** and **apt-cache**.
 While **apt-get** handles all the package installation, up-gradation, system-upgradation, purging package, resolving dependencies etc., **Aptitude** handles lot more stuff than apt, including functionalities of **apt-mark** and **apt-cache** i.e. searching for a package in list of installed packages, marking a package to be automatically or manually installed, holding a package making it unavailable for up-gradation and so on.
