@@ -17,8 +17,9 @@ Note:
 6. Open the sudoers file with `visudo`
 7. Create this line right under the root version of it
    `user    ALL=(ALL:ALL) ALL`
-8. You should now have access to `sudo`, try exiting the `su` with `exit` or `CTRL+D`
-9. Try your sudo privileges with `sudo echo lol`
+8. You should now have access to `sudo`
+9. Exit the previous `su -` by typing `exit` or pressing `CTRL+D`
+10. Now try your sudo privileges with `sudo echo lol`
 ## Install SSH and setup
 1. Go to `/etc/ssh/ssdh_config`
 2. Change `#Port 22` to `Port 4242`
@@ -39,11 +40,45 @@ Note:
 You need the `libpam-pwquality` package
 Enter the password quality config file `sudoedit /etc/pam.d/common-password`  and add the following at the end of the line `requisite  pam_pwquality.so`
 1. `difok=7` number of character changes in the new password that differentiate it from the old password
-2. `minlen=9` minimum acceptable size for the new password (plus one if credits are not disabled which is the default)
+2. `minlen=10` minimum acceptable size for the new password (plus one if credits are not disabled which is the default)
 3. `dcredit=-1` credit for having at least one digits in the new password
 4. `ucredit=-1` credit for having at least one upper case in the new password
 5. `lcredit=-1` credit for having at least one lower case in the new password
 6. `maxrepeat=3` reject passwords which contain more than 3 same consecutive characters
 7. `reject_username` reject password if it contains the username in straight or reversed form
 8. `enforce_for_root` apply those rules to root too
+Should get something like `difok=7 minlen=9 dcredit=-1 ucredit=-1 lcredit=-1 maxrepeat=3 reject_username enforce_for_root`
 ### Password expiration
+1. Go into the password expiration config file `sudoedit /etc/login.defs`
+2. Set the old values to: 
+	- `PASS_MAX_DAYS   30`
+	- `PASS_MIN_DAYS   2`
+	- `PASS_WARN_AGE   7`
+At the end of this, you should reboot to ensure that everything is up to date with your config files
+## Group and user setup
+### user42 group
+ 1. Create a new group
+    `sudo groupadd user42`
+ 2. Add the `user42` to `user`
+     `sudo usermod -aG user42 user`
+ 3. Check your groups with `groups` or `groups user`
+### evaluating user setup
+1. Create a new user `sudo useradd test`
+2. Add it to the group `sudo usermod -aG user42 test`
+3. Check if the password rules apply `chage -l test`
+4. Connect to the account by disconnecting the SSH and reconnecting
+## Strong config for sudo 
+1. sudo is limited to 3 authentications attempts by default
+2. To set up the custom error message add a line following the `Defaults`
+   `Defaults badpass_message="the custom msg goes here"` if you fail to enter the correct password you will get your custom error message
+3. To log both inputs and outputs to `/var/log/sudo/sudo.log`  use
+   `Defaults        log_input, log_output, logfile="/var/log/sudo/sudo.log"`
+4. Enabling the TTY mode will [prevent non login session](https://bobcares.com/blog/sudo-sorry-you-must-have-a-tty-to-run-sudo/) (*cron, shell, perl, python, bin scripts etc.*) to run sudo
+   `Defaults        requiretty` 
+5. Set the paths that can be used by `sudo`
+   `Defaults   secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"`
+
+# Defence
+- `hostnamectl` and `hostnamectl set-hostname`
+- `sudoedit /etc/hosts`
+- 
