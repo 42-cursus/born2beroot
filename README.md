@@ -22,6 +22,17 @@ SELinux is using MAC (Mandatory access control) like AppArmor while traditionall
 - SELinux also reinvents the wheel to provide access to a more expressive set of policy choices, AppArmor was designed to be simple by extending the same administrative semantics used for DAC
 - AppArmor is trying to recreate DAC controls with MAC-level enforcement, AppArmor's set of operations is also considerably smaller than those available under most SELinux implementations.
 
+| Point of Comparison                | AppArmor                                                            | SELinux                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Access control**                 | Uses security profiles based on paths                               | Uses security policies based on file labels.                              |
+| **Availability**                   | Available for any distribution, but mainly used on SUSE and Ubuntu. | Available for any distribution but primarily used on RHEL/Fedora systems. |
+| **Difficulty to learn**            | A shorter learning curve, easier to set up and administer.          | More complex and less intuitive.                                          |
+| **Independent verification**       | Possible.                                                           | Not possible.                                                             |
+| **Requires complex configuration** | No.                                                                 | Yes.                                                                      |
+| **System performance impact**      | None, but the start-up time is longer.                              | None.                                                                     |
+| **Policy rules**                   | Lacks flexibility.                                                  | Flexible.                                                                 |
+| **Level of control**               | Medium.                                                             | High.                                                                     |
+
 ## APT vs APTitude
 
 ### APT
