@@ -6,7 +6,7 @@ This project consists of having you set up your first server by following specif
 ### AppArmor
 AppArmor is an effective and easy-to-use Linux application security system. AppArmor proactively protects the operating system and applications from external or internal threats, even zero-day attacks, by enforcing good behavior and preventing both known and unknown application flaws from being exploited.
 
-### SELinux 
+### SELinux
 **Security-Enhanced Linux** (SELinux) is a security architecture for **Linux** that allows administrators to have more control over who can access the system.
 
 ### MAC vs DAC
@@ -74,34 +74,40 @@ Since there is an online tutorial, you should check some extra things to see if 
 ```bash
 #!/bin/bash
 
-wall $'#Architecture: ' `hostnamectl | grep "Operating System" | cut -d ' ' -f5- ` `awk -F':' '/^model name/ {print $2}' /proc/cpuinfo | uniq | sed -e 's/^[ \t]*//'` `arch` \  
-$'\n#CPU physical: '`cat /proc/cpuinfo | grep processor | wc -l` \  
-$'\n#vCPU:  '`cat /proc/cpuinfo | grep processor | wc -l` \  
-$'\n'`free -m | awk 'NR==2{printf "#Memory Usage: %s/%sMB (%.2f%%)", $3,$2,$3*100/$2 }'` \  
-$'\n'`df -h | awk '$NF=="/"{printf "#Disk Usage: %d/%dGB (%s)", $3,$2,$5}'` \  
-$'\n'`top -bn1 | grep load | awk '{printf "#CPU Load: %.2f\n", $(NF-2)}'` \  
-$'\n#Last boot: ' `who -b | awk '{print $3" "$4" "$5}'` \  
-$'\n#LVM use: ' `lsblk |grep lvm | awk '{if ($1) {print "yes";exit;} else {print "no"} }'` \  
-$'\n#Connection TCP:' `netstat -an | grep ESTABLISHED |  wc -l` \  
-$'\n#User log: ' `who | cut -d " " -f 1 | sort -u | wc -l` \  
-$'\nNetwork: IP ' `hostname -I`"("`ip a | grep link/ether | awk '{print $2}'`")" \  
+wall $'#Architecture: ' `hostnamectl | grep "Operating System" | cut -d ' ' -f5- ` `awk -F':' '/^model name/ {print $2}' /proc/cpuinfo | uniq | sed -e 's/^[ \t]*//'` `arch` \
+$'\n#CPU physical: '`cat /proc/cpuinfo | grep processor | wc -l` \
+$'\n#vCPU:  '`cat /proc/cpuinfo | grep processor | wc -l` \
+$'\n'`free -m | awk 'NR==2{printf "#Memory Usage: %s/%sMB (%.2f%%)", $3,$2,$3*100/$2 }'` \
+$'\n'`df -h | awk '$NR=="/"{printf "#Disk Usage: %d/%dGB (%s)", $3,$2,$5}'` \
+$'\n'`top -bn1 | grep load | awk '{printf "#CPU Load: %.2f\n", $(NF-2)}'` \
+$'\n#Last boot: ' `who -b | awk '{print $3" "$4" "$5}'` \
+$'\n#LVM use: ' `lsblk |grep lvm | awk '{if ($1) {print "yes";exit;} else {print "no"} }'` \
+$'\n#Connection TCP:' `netstat -an | grep ESTABLISHED |  wc -l` \
+$'\n#User log: ' `who | cut -d " " -f 1 | sort -u | wc -l` \
+$'\nNetwork: IP ' `hostname -I`"("`ip a | grep link/ether | awk '{print $2}'`")" \
 $'\n#Sudo:  ' `grep 'sudo ' /var/log/auth.log | wc -l`
 ```
 -  they say SELinux has a **low adoption rate**
 - the VM is `12GB`
 - ask them how they added the **SSH rule in UFW**, if they say `ufw allow ssh` & `ufw allow 4242` it's wrong and they blindly followed the tutorial online
+- if they used the weird script above ask them what the Diskusage line does (`$NF=="/"`  prints every third line starting from the first line:)
 
 ## Tests
 1. Packages installed:
 	- **271** with the 4 basic pkgs
 	- **274** with vim
-1. New user's password:
+2. New user's password:
 	- your username in straight or reverse order
 	- all lowercase
 	- only digit and uppercase less than 9 char
-2. Script:
+3. Script:
 	- Check the shebang to be `#!/bin/bash` (if not, it's not developped in **bash**)
 	- Ask how they made new lines
 		  -> $
-	- What does the `\` at the end of a line means 
+	- What does the `\` at the end of a line means
 		  -> to tell the script the line is continuing on the next line
+	- if `df -h` is used, it will not work and should count as **zero** (`df -h` is for *human readable* and if you mix `MB` with `GB` with `TB` the count is wrong)
+	- In the case of multiple partition/disks of different sizes it would add `TB` with MB `which` would be wrong
+	  ![[Pasted image 20221202004012.png]]
+	  ![[Pasted image 20221202004022.png]]
+
