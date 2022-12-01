@@ -1,3 +1,14 @@
+# Pre install
+1. Hostname user42
+2. No host
+home 5.4
+root 10.7
+srv 3.2
+szqp 2.5
+tmp 3.2
+var 3.2
+var log 4.3
+boot 525
 # Post install
 
 Note:
