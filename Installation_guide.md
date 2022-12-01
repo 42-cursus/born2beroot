@@ -1,38 +1,42 @@
 # Pre install
-1. Hostname user42
+1. Hostname `user42` where `user` is your username
 2. No host
-home 5.4
-root 10.7
-srv 3.2
-szqp 2.5
-tmp 3.2
-var 3.2
-var log 4.3
-boot 525
+| type | name    | mount    | size   | encrypted |
+| ---- | ------- | -------- | ------ | --------- |
+| ext4 | home    | /home    | 5.4GB  | y         |
+| ext4 | root    | /        | 10.7GB | y         |
+| ext4 | srv     | /srv     | 3.2GB  | y         |
+| ext4 | tmp     | /tmp     | 3.2GB  | y         |
+| ext4 | var     | /var     | 3.2GB  | y         |
+| ext4 | var-log | /var/log | 4.3G   | y         |
+| SWAP | swap    | X        | 2.5GB  | n         |
+| ext4 | boot    | /boot    | 525M   | n         |
 # Post install
 
 Note:
 - when `user` is being used, it refers to your username
 - `pkg` refers to package(s)
 ## Setup sudo
-1. Enter the super user: `su -`
+1. Switch the user to root `su -` (the param `-` will login to root by default)
 2. Check for any update / upgrades (shouldn't be any): `apt update` & `apt upgrade`
-3. Install the following packages `apt install openssh-server ufw libpam-pwquality`
+3. Install the following packages `apt install openssh-server ufw libpam-pwquality sudo` *(`vim`)*
 	- SSH (`openssh-server`)
 	- Uncomplicated firewall (`ufw`)
 	- Password quality checker (`libpam-pwquality`)
-4. Add yourself in the sudo group `usermod -aG sudo user`
+	- SuDo (`sudo`)
+	- *Optionally vim (`vim`)*
+4. *You can change the default editor to vim* `sudo update-alternatives --config editor`
+5. Add yourself in the sudo group `usermod -aG sudo user`
 	- `-a` add the user to the **group**(s). Use only with the **-G** option. 
 	- `-G` list of groups to add to the user (separate groups with commas, not whitespaces)
-5. Check the group has been set with `groups user` or `getent group sudo`
-6. Open the sudoers file with `visudo`
-7. Create this line right under the root version of it
-   `user    ALL=(ALL:ALL) ALL`
-8. You should now have access to `sudo`
-9. Exit the previous `su -` by typing `exit` or pressing `CTRL+D`
-10. Now try your sudo privileges with `sudo echo lol`
+6. Check the group has been set with `groups user` or `getent group sudo`
+7. Open the sudoers file with `visudo`
+8. Create this line right under the root version of it   `user    ALL=(ALL:ALL) ALL`
+9. You should now have access to `sudo`
+10. Exit the previous `su -` by typing `exit` or pressing `CTRL+D`
+11. Now try your sudo privileges with `sudo echo lol`
 ## Install SSH and setup
-1. Go to `/etc/ssh/ssdh_config`
+1. Go to `/etc/ssh/sshd_config`
 2. Change `#Port 22` to `Port 4242`
 3. Enable ufw: `ufw enable`
 4. Allow the port 4242 `ufw allow 4242`
@@ -58,7 +62,7 @@ Enter the password quality config file `sudoedit /etc/pam.d/common-password`  an
 6. `maxrepeat=3` reject passwords which contain more than 3 same consecutive characters
 7. `reject_username` reject password if it contains the username in straight or reversed form
 8. `enforce_for_root` apply those rules to root too
-Should get something like `difok=7 minlen=9 dcredit=-1 ucredit=-1 lcredit=-1 maxrepeat=3 reject_username enforce_for_root`
+Should get something like `difok=7 minlen=10 dcredit=-1 ucredit=-1 lcredit=-1 maxrepeat=3 reject_username enforce_for_root`
 ### Password expiration
 1. Go into the password expiration config file `sudoedit /etc/login.defs`
 2. Set the old values to: 
@@ -74,20 +78,25 @@ At the end of this, you should reboot to ensure that everything is up to date wi
      `sudo usermod -aG user42 user`
  3. Check your groups with `groups` or `groups user`
 ### evaluating user setup
-1. Create a new user `sudo useradd test`
+1. Create a new user `sudo useradd -m test` (`-m` creates the home directory)
 2. Add it to the group `sudo usermod -aG user42 test`
-3. Check if the password rules apply `chage -l test`
-4. Connect to the account by disconnecting the SSH and reconnecting
+3. Add a password to the user `sudo passwd test`
+4. Check if the password rules apply `sudo chage -l test`
+5. Connect to the account by disconnecting the SSH and reconnecting
 ## Strong config for sudo 
-1. sudo is limited to 3 authentications attempts by default
-2. To set up the custom error message add a line following the `Defaults`
+1. Go to the sudo config `sudo visudo`
+2. sudo is limited to 3 authentications attempts by default
+3. To set up the custom error message add a line following the `Defaults`
    `Defaults badpass_message="the custom msg goes here"` if you fail to enter the correct password you will get your custom error message
-3. To log both inputs and outputs to `/var/log/sudo/sudo.log`  use
+4. If the sudo folder does not exist, create it `mkdir /var/log/sudo`
+5. To log both inputs and outputs to `/var/log/sudo/sudo.log`  use
    `Defaults        log_input, log_output, logfile="/var/log/sudo/sudo.log"`
-4. Enabling the TTY mode will [prevent non login session](https://bobcares.com/blog/sudo-sorry-you-must-have-a-tty-to-run-sudo/) (*cron, shell, perl, python, bin scripts etc.*) to run sudo
+6. Enabling the TTY mode will [prevent non login session](https://bobcares.com/blog/sudo-sorry-you-must-have-a-tty-to-run-sudo/) (*cron, shell, perl, python, bin scripts etc.*) to run sudo
    `Defaults        requiretty` 
-5. Set the paths that can be used by `sudo`
+7. Set the paths that can be used by `sudo`
    `Defaults   secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"`
+## Monitoring script
+
 
 # Defence
 - `hostnamectl` and `hostnamectl set-hostname`

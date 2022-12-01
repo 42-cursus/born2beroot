@@ -1,4 +1,4 @@
-# Born2beRoot
+# Born2beRoot Defense
 This project consists of having you set up your first server by following specific rules.
 
 ## [AppArmor](https://apparmor.net/) and [SELinux](https://www.redhat.com/en/topics/linux/what-is-selinux)
@@ -59,14 +59,18 @@ SELinux is using MAC (Mandatory access control) like AppArmor while traditionall
 #### Overrall
 **Aptitude** is more noob friendly than **apt-get** as it handles some commands for you and has a TUI and GUI to make the user's life "*easier*"
 
-# Defence
-If you see any of these in the VM, you should be **very suspicious**:
-- git
-- wget
-- zsh
-- a group called `evaluating`
+# Offense
+## Cheat
+Since there is an online tutorial, you should check some extra things to see if they blindly followed the tutorial or not. If you see any of these in the VM, you should be **very suspicious**:
+- extra packages installed:
+	- git
+	- wget
+	- zsh
+	  check with `sudo apt list --installed | grep pkg`
+- a group called **evaluating** `getent group evaluating`
 - missing `reject_username` for `passwd`  in `/etc/pam.d/common-password`
-- a script that looks like this:
+- `usercheck=0` in the `passwd` config
+- a script that looks exactly like this:
 ```bash
 #!/bin/bash
 
@@ -83,6 +87,21 @@ $'\n#User log: ' `who | cut -d " " -f 1 | sort -u | wc -l` \
 $'\nNetwork: IP ' `hostname -I`"("`ip a | grep link/ether | awk '{print $2}'`")" \  
 $'\n#Sudo:  ' `grep 'sudo ' /var/log/auth.log | wc -l`
 ```
--  they say SELinux:
-	- has a `low adoption rate`
+-  they say SELinux has a **low adoption rate**
 - the VM is `12GB`
+- ask them how they added the **SSH rule in UFW**, if they say `ufw allow ssh` & `ufw allow 4242` it's wrong and they blindly followed the tutorial online
+
+## Tests
+1. Packages installed:
+	- **271** with the 4 basic pkgs
+	- **274** with vim
+1. New user's password:
+	- your username in straight or reverse order
+	- all lowercase
+	- only digit and uppercase less than 9 char
+2. Script:
+	- Check the shebang to be `#!/bin/bash` (if not, it's not developped in **bash**)
+	- Ask how they made new lines
+		  -> $
+	- What does the `\` at the end of a line means 
+		  -> to tell the script the line is continuing on the next line
