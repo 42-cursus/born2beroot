@@ -58,3 +58,31 @@ SELinux is using MAC (Mandatory access control) like AppArmor while traditionall
 
 #### Overrall
 **Aptitude** is more noob friendly than **apt-get** as it handles some commands for you and has a TUI and GUI to make the user's life "*easier*"
+
+# Defence
+If you see any of these in the VM, you should be **very suspicious**:
+- git
+- wget
+- zsh
+- a group called `evaluating`
+- missing `reject_username` for `passwd`  in `/etc/pam.d/common-password`
+- a script that looks like this:
+```bash
+#!/bin/bash
+
+wall $'#Architecture: ' `hostnamectl | grep "Operating System" | cut -d ' ' -f5- ` `awk -F':' '/^model name/ {print $2}' /proc/cpuinfo | uniq | sed -e 's/^[ \t]*//'` `arch` \  
+$'\n#CPU physical: '`cat /proc/cpuinfo | grep processor | wc -l` \  
+$'\n#vCPU:  '`cat /proc/cpuinfo | grep processor | wc -l` \  
+$'\n'`free -m | awk 'NR==2{printf "#Memory Usage: %s/%sMB (%.2f%%)", $3,$2,$3*100/$2 }'` \  
+$'\n'`df -h | awk '$NF=="/"{printf "#Disk Usage: %d/%dGB (%s)", $3,$2,$5}'` \  
+$'\n'`top -bn1 | grep load | awk '{printf "#CPU Load: %.2f\n", $(NF-2)}'` \  
+$'\n#Last boot: ' `who -b | awk '{print $3" "$4" "$5}'` \  
+$'\n#LVM use: ' `lsblk |grep lvm | awk '{if ($1) {print "yes";exit;} else {print "no"} }'` \  
+$'\n#Connection TCP:' `netstat -an | grep ESTABLISHED |  wc -l` \  
+$'\n#User log: ' `who | cut -d " " -f 1 | sort -u | wc -l` \  
+$'\nNetwork: IP ' `hostname -I`"("`ip a | grep link/ether | awk '{print $2}'`")" \  
+$'\n#Sudo:  ' `grep 'sudo ' /var/log/auth.log | wc -l`
+```
+-  they say SELinux:
+	- has a `low adoption rate`
+- the VM is `12GB`
