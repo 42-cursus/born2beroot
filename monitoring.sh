@@ -1,5 +1,7 @@
 #!/bin/bash
 
+
+## Architecture
 architecture=$(uname -a)
 
 ## CPU
@@ -9,7 +11,7 @@ cpu_count=$(grep -c "^processor" /proc/cpuinfo)
 ## RAM
 ram_usage=$(free --mega | grep "Mem" | awk '{print $3}')
 ram_total=$(free --mega | grep "Mem" | awk '{print $2}')
-ram_percent=$(free | grep "Mem" | awk '{printf("%.2f%", $3/$2 * 100.0)}')
+ram_percent=$(free | grep "Mem" | awk '{printf("%.2f", ($3/$2 * 100.0))}')
 
 ## Disk
 # maybe use "^/dev/" check if tmp counts
@@ -19,7 +21,7 @@ disk_percent=$(df -m | grep "/dev/" | grep -v "/boot" | awk '{disk_usage += $3} 
 
 ## CPU Load
 # top load: 1, 5, and 15 minutes
-cpu_load=$(top -bn1 | grep "load" | awk '{printf "%.1f%", $10*100}')
+cpu_load=$(top -bn1 | grep "load" | awk '{printf "%.1f", $10*100}')
 
 ## Last boot
 # -s = since
@@ -42,17 +44,17 @@ ipv4=$(hostname -I)
 mac=$(ip link | grep "link/ether" | awk '{print $2}')
 
 # SUDo
-sudo_count=$(journalctl _COMM=sudo | grep -c "COMMAND=")
+sudo_count=$(journalctl -q _COMM=sudo | grep -c "COMMAND=")
 
-echo "	#Architecture: $architecture
+wall  "	#Architecture: $architecture
 	#CPU physical: $cpu_count
 	#vCPU: $cpu_count
-	#Memory Usage: $ram_usage/${ram_total}MB ($ram_percent)
+	#Memory Usage: $ram_usage/${ram_total}MB ($ram_percent%)
 	#Disk Usage: $disk_usage/${disk_total} ($disk_percent%)
 	#CPU load: $cpu_load
 	#Last boot: $last_boot
 	#LVM use: $lvm_active
 	#Connections TCP: $tcp_connection ESTABLISHED
 	#User log: $user_logged
-	#Network: IP $ipv4 ($mac)
+	#Network: IP $ipv4($mac)
 	#Sudo: $sudo_count cmd"
