@@ -97,7 +97,7 @@ At the end of this, you should reboot to ensure that everything is up to date wi
    `Defaults   secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"`
 ## Monitoring script
 1. Create a script ![[monitoring.sh]]
-2. Create a cronjob `sudo crontab -eu sudo`
+2. Create a cronjob `sudo crontab -e`
 3. Add the line to run every 10 minutes `*/10 * * * * /home/user/monitoring.sh`
 
 
