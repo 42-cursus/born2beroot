@@ -1,4 +1,4 @@
-# Born2beRoot Defense
+# Born2beRoot questions
 This project consists of having you set up your first server by following specific rules.
 
 ## [AppArmor](https://apparmor.net/) and [SELinux](https://www.redhat.com/en/topics/linux/what-is-selinux)
@@ -74,7 +74,7 @@ Since there is an online tutorial, you should check some extra things to see if 
 ```bash
 #!/bin/bash
 
-wall $'#Architecture: ' `hostnamectl | grep "Operating System" | cut -d ' ' -f5- ` `awk -F':' '/^model name/ {print $2}' /proc/cpuinfo | uniq | sed -e 's/^[ \t]*//'` `arch` \
+wall $'#Architecture: ' `hostnamectl | grep "Operating System" | cut -d ' ' -f5- ` `awk -F: '/^model name/ {print $2}' /proc/cpuinfo | uniq | sed -e 's/^[ \t]*//'` `arch` \
 $'\n#CPU physical: '`cat /proc/cpuinfo | grep processor | wc -l` \
 $'\n#vCPU:  '`cat /proc/cpuinfo | grep processor | wc -l` \
 $'\n'`free -m | awk 'NR==2{printf "#Memory Usage: %s/%sMB (%.2f%%)", $3,$2,$3*100/$2 }'` \
@@ -93,14 +93,24 @@ $'\n#Sudo:  ' `grep 'sudo ' /var/log/auth.log | wc -l`
 - if they used the weird script above ask them what the Diskusage line does (`$NF=="/"`  prints every third line starting from the first line:)
 
 ## Tests
-1. Packages installed:
+1. Check the signature `shasum /Users/user/VirtualBox\ VMs/debian/debian.vdi > signature_copy.txt`
+2. Packages installed: 
 	- **271** with the 4 basic pkgs
 	- **274** with vim
-2. New user's password:
+3. New user's password:
 	- your username in straight or reverse order
 	- all lowercase
 	- only digit and uppercase less than 9 char
-3. Script:
+4. Check if they use a graphic session: `ls /usr/bin/*session`
+    -> `/usr/bin/dbus-run-session`
+5. Check for the sudo log: `ls -l /var/log/sudo` 
+   Use sudo `sudo echo lol` and check again if timestamp changed
+6. UFW Status `sudo ufw status` & `sudo service ufw status`
+7. SSH Status `sudo service ssh status`
+8. OS `uname -v`
+9. Check groups `groups user`
+10. Check the crontab `crontab -l`
+11. Script:
 	- Check the shebang to be `#!/bin/bash` (if not, it's not developped in **bash**)
 	- Ask how they made new lines
 		  -> $
@@ -110,4 +120,3 @@ $'\n#Sudo:  ' `grep 'sudo ' /var/log/auth.log | wc -l`
 	- In the case of multiple partition/disks of different sizes it would add `TB` with MB `which` would be wrong
 	  ![[Pasted image 20221202004012.png]]
 	  ![[Pasted image 20221202004022.png]]
-
