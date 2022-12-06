@@ -96,9 +96,12 @@ At the end of this, you should reboot to ensure that everything is up to date wi
 7. Set the paths that can be used by `sudo`
    `Defaults   secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"`
 ## Monitoring script
+1. Create a script ![[monitoring.sh]]
+2. Create a cronjob `sudo crontab -eu sudo`
+3. Add the line to run every 10 minutes `*/10 * * * * /home/user/monitoring.sh`
 
 
 # Defence
 - `hostnamectl` and `hostnamectl set-hostname`
 - `sudoedit /etc/hosts`
-- 
+- create a new user `useradd` or `adduser` (simpler and guided user creation)
