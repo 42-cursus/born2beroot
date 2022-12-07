@@ -69,6 +69,8 @@ Should get something like `difok=7 minlen=10 dcredit=-1 ucredit=-1 lcredit=-1 ma
 	- `PASS_MAX_DAYS   30`
 	- `PASS_MIN_DAYS   2`
 	- `PASS_WARN_AGE   7`
+3. Change those values on your current user and root
+   
 At the end of this, you should reboot to ensure that everything is up to date with your config files
 ## Group and user setup
 ### user42 group
