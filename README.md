@@ -5,6 +5,7 @@ This project consists of having you set up your first server by following specif
 
 ### AppArmor
 AppArmor is an effective and easy-to-use Linux application security system. AppArmor proactively protects the operating system and applications from external or internal threats, even zero-day attacks, by enforcing good behavior and preventing both known and unknown application flaws from being exploited.
+Kernel module that restricts programs capabilities and has profiles that can allow network access, raw socket access, and the permission to read, write, or execute files on matching paths.
 
 ### SELinux
 **Security-Enhanced Linux** (SELinux) is a security architecture for **Linux** that allows administrators to have more control over who can access the system.
@@ -58,6 +59,17 @@ SELinux is using MAC (Mandatory access control) like AppArmor while traditionall
 
 #### Overrall
 **Aptitude** is more noob friendly than **apt-get** as it handles some commands for you and has a TUI and GUI to make the user's life "*easier*"
+
+## CentOS vs Debian
+1. They dont support the same architecture
+2. Not a huge support community on CentOS where Debian and Ubuntu have a huge community
+3. **CentOS** uses the `RPM` package format and *DNF/YUM* 
+   while **Debian** uses the `DEB` format and *APT/dpkg*
+4. **Debian** does **not** support `btrfs`
+5. **Debian** releases every 2 years and pacakges are tested before being released
+   **CentOS** releases full updates every 6 years and 10 years for maintenance updates.
+6. **Debian** has major version upgrades and can update from one stable release to another
+   **CentOS** only support minor version supports and not major
 
 # Offense
 ## Cheat
