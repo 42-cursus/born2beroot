@@ -31,8 +31,7 @@
               }
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -98,7 +97,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Installation_guide.md",
+                "file": "README.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -115,7 +114,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Installation_guide.md",
+                "file": "README.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -127,7 +126,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Installation_guide.md"
+                "file": "README.md"
               }
             }
           },
@@ -146,10 +145,10 @@
     "direction": "horizontal",
     "width": 300
   },
-  "active": "3c1d4f200024e5f5",
+  "active": "92be4a1ef6e63ef6",
   "lastOpenFiles": [
-    "README.md",
     "Installation_guide.md",
+    "README.md",
     "Pasted image 20221201234916.png.md"
   ]
 }
