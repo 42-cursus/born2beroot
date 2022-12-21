@@ -20,6 +20,16 @@
             }
           },
           {
+            "id": "23e7a9eccd3a537e",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "en.correction_sheet.pdf"
+              }
+            }
+          },
+          {
             "id": "3c1d4f200024e5f5",
             "type": "leaf",
             "state": {
@@ -147,8 +157,9 @@
   },
   "active": "92be4a1ef6e63ef6",
   "lastOpenFiles": [
-    "Installation_guide.md",
+    "en.correction_sheet.pdf",
     "README.md",
+    "Installation_guide.md",
     "Pasted image 20221201234916.png.md"
   ]
 }

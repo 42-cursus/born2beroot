@@ -1,6 +1,5 @@
-# Born2beRoot questions
 This project consists of having you set up your first server by following specific rules.
-
+# Born2beRoot questions
 ## [AppArmor](https://apparmor.net/) and [SELinux](https://www.redhat.com/en/topics/linux/what-is-selinux)
 
 ### AppArmor
@@ -52,7 +51,7 @@ SELinux is using MAC (Mandatory access control) like AppArmor while traditionall
 #### Aptitude has a better package management than apt-get
 **3.** While removing any installed package, **Aptitude** will automatically remove unused packages, while **apt-get** would need user to explicitly specify this by either adding additional option of `‘—auto-remove’` or specifying `‘apt-get autoremove’`.
 
-**4.** To investigate further as to why certain action is getting blocked or why or why-not a certain action should be taken, Aptitude offers `'why'` and **‘why-not’** commands.
+**4.** To investigate further as to why certain action is getting blocked or why or why-not a certain action should be taken, Aptitude offers `'why'` and `why-not` commands.
 
 #### No conflict resolution in apt-get.
 **5.** While **apt-get** would probably die-out in case of conflicting action regarding installation or removal of package with a message, **Aptitude** can suggest possible measures to remove that conflict.
