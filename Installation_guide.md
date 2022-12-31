@@ -1,6 +1,8 @@
 # Pre install
 1. Hostname `user42` where `user` is your username
 2. No host
+
+
 | type | name    | mount    | size   | encrypted |
 | ---- | ------- | -------- | ------ | --------- |
 | ext4 | home    | /home    | 5.4GB  | y         |
@@ -11,6 +13,7 @@
 | ext4 | var-log | /var/log | 4.3G   | y         |
 | SWAP | swap    | X        | 2.5GB  | n         |
 | ext4 | boot    | /boot    | 525M   | n         |
+
 # Post install
 
 Note:
@@ -98,7 +101,7 @@ At the end of this, you should reboot to ensure that everything is up to date wi
 7. Set the paths that can be used by `sudo`
    `Defaults   secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"`
 ## Monitoring script
-1. Create a script ![[monitoring.sh]]
+1. Create a [script called monitoring.sh](monitoring.sh)
 2. Create a cronjob `sudo crontab -e`
 3. Add the line to run every 10 minutes `*/10 * * * * /home/user/monitoring.sh`
 
